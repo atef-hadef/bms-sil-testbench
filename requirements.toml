@@ -1,0 +1,62 @@
+# Requirements of the virtual BMS. Every one must be covered by at least one test.
+
+[REQ-001]
+title = "Start-up"
+text = "The BMS shall reach STANDBY within 200 ms of power-on, contactors open."
+[REQ-002]
+title = "Contactor command"
+text = "In STANDBY without fault, a DRIVE or CHARGE request shall close the contactors within 200 ms."
+[REQ-010]
+title = "Over-temperature"
+text = "Above 60 °C, the contactors shall open within 500 ms."
+[REQ-011]
+title = "Temperature derating"
+text = "Between 50 and 60 °C, current limits shall decrease linearly to zero."
+[REQ-012]
+title = "Temperature sensor failure"
+text = "An open or shorted temperature sensor shall open the contactors within 500 ms."
+[REQ-013]
+title = "Immunity to spikes"
+text = "A measurement spike shorter than the qualification time shall not open the contactors."
+[REQ-014]
+title = "Cold charging"
+text = "Below 0 °C, the charge limit shall be 0 A and a CHARGE request shall be refused."
+[REQ-020]
+title = "Cell over-voltage"
+text = "If any cell exceeds 4.25 V, the contactors shall open within 200 ms."
+[REQ-021]
+title = "Cell under-voltage"
+text = "If any cell falls below 2.80 V, the contactors shall open within 500 ms."
+[REQ-022]
+title = "End of charge"
+text = "When any cell reaches 4.20 V, the charge limit shall be 0 A."
+[REQ-030]
+title = "Over-current"
+text = "Above 300 A in either direction, the contactors shall open within 100 ms."
+[REQ-040]
+title = "Cyclic frames"
+text = "Status and limits frames shall be sent every 100 ms ± 10 ms."
+[REQ-041]
+title = "Frame protection"
+text = "Cyclic frames shall carry a valid CRC and a counter increasing by one."
+[REQ-042]
+title = "Loss of command"
+text = "Without a valid command for 500 ms, the contactors shall open within 600 ms and stay open until an OPEN request is received."
+[REQ-043]
+title = "Invalid commands"
+text = "Commands with a wrong CRC, a frozen counter or an unknown request shall be ignored."
+[REQ-050]
+title = "State of charge"
+text = "After discharging from 90 % to 20 %, the SOC error shall stay below 3 points."
+[REQ-060]
+title = "Latched faults"
+text = "A fault shall stay latched after its cause disappears, until cleared by diagnostics."
+[REQ-061]
+title = "Reading trouble codes"
+text = "Service 0x19 shall report every stored trouble code."
+[REQ-062]
+title = "Refused diagnostic requests"
+text = "Unknown services, identifiers and malformed requests shall get the matching negative response."
+[REQ-063]
+title = "Protected clearing"
+text = "Clearing trouble codes shall be refused while a fault is present or the contactors are closed."
